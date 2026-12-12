@@ -78,3 +78,7 @@ the test accounts.
 * Project page: https://www.drupal.org/project/webship
 * Issue queue: https://www.drupal.org/project/issues/webship
 * Source: https://git.drupalcode.org/project/webship_project
+
+## Sponsor
+
+This project is free and open source. If it helps your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps the Webship projects working with every new Drupal release.
