@@ -25,7 +25,7 @@ ddev launch
 ```
 
 `ddev restart` picks up the `.ddev/config.yaml` the template ships (PHP 8.4,
-Node.js 22, MySQL 8.0, Apache), which lands in the project during
+Node.js 24, MySQL 8.0, Apache), which lands in the project during
 `ddev composer create-project` and replaces the one `ddev config` wrote. The
 project name is not in that file: DDEV takes it from the directory, so the site
 is at `https://<directory>.ddev.site`.
@@ -54,8 +54,8 @@ vendor/bin/drush site:install webship --account-name=webmaster --account-pass=<p
 ## Requirements
 
 * DDEV — or PHP 8.3 or newer, Composer 2 and a MySQL/MariaDB database.
-* Drupal core `~11.4.0`.
-* Node.js 20 or newer, for the `webship-js` test suite in `tests/`.
+* Drupal core `~11.5.0`.
+* Node.js 24 or newer, for the `webship-js` test suite in `tests/`.
 
 ## Links
 

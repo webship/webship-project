@@ -9,7 +9,7 @@
 #     full Drupal build artifact, and
 #   * a `webship-js-test` job that builds the whole distribution via this
 #     template's own composer.json, installs the Webship profile end to end
-#     on a fresh Drupal ~11.4.0 site, and runs the webship-js Playwright +
+#     on a fresh Drupal ~11.5.0 site, and runs the webship-js Playwright +
 #     Cucumber-js acceptance suite that ships inside the installed
 #     `drupal/webship` profile package (web/profiles/contrib/webship).
 ################################################################################
@@ -91,7 +91,7 @@ composer:
 
 cspell:
   stage: validate
-  image: node:20
+  image: node:24
   before_script:
     - npm install -g cspell
   script:
@@ -111,7 +111,7 @@ cspell:
 # The paired .eslintignore excludes vendor/, .yarn/, web/ and node_modules/ so
 # `eslint .` only lints real template source.
 .lint-yarn:
-  image: node:20
+  image: node:24
   dependencies: []
   variables:
     YARN_ENABLE_GLOBAL_CACHE: "false"
@@ -214,14 +214,14 @@ phpstan:
 #
 # How it works:
 #   1. The drupalci `composer` job builds a full Drupal site from this
-#      template's own composer.json (Drupal ~11.4.0 + `drupal/webship`, which
+#      template's own composer.json (Drupal ~11.5.0 + `drupal/webship`, which
 #      pulls in every web* component module) and passes its artifact to this
 #      job via `needs: [composer]`.
 #   2. This job runs inside the drupalci PHP-Apache image (inherited from
 #      `.testing-job-base`) which already has PHP, Apache, Drush, and MySQL.
 #   3. before_script installs the Webship *profile* (which brings in all the
 #      component modules, recipes and demo content), provisions the three
-#      per-role test users the suite logs in as, then installs Node.js 20 +
+#      per-role test users the suite logs in as, then installs Node.js 24 +
 #      yarn deps + Playwright Chromium INSIDE the installed profile package
 #      (web/profiles/contrib/webship), which is where the profile ships its
 #      own package.json, cucumber.js and tests/ directory. Test jobs only
@@ -326,8 +326,8 @@ phpstan:
         --mail="test.content_editor@webship.org" --password=dD.123123ddd || true
     - $CI_PROJECT_DIR/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT user:role:add content_editor "Content editor" || true
     - $CI_PROJECT_DIR/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT cache:rebuild
-    # Node.js 20.
-    - curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+    # Node.js 24.
+    - curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
     - apt-get install -y nodejs
     - node --version && npm --version
     # Yarn deps + Playwright Chromium, run from inside the installed profile
