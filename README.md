@@ -40,15 +40,14 @@ For the development version, use the branch constraint:
 ddev composer create-project drupal/webship_project:12.0.x-dev
 ```
 
-## Drupal 12 (beta)
+## Drupal 12
 
-The template installs the latest Drupal 11 by default. It also allows Drupal 12,
-which needs PHP 8.5, the PHP version of the template's DDEV configuration. To try it:
+The template resolves Drupal 12 by default: `config.platform.php` is 8.5, the
+minimum PHP version of Drupal 12 and the PHP version of the template's DDEV
+configuration. To add the contrib Search module that Webship Portal uses:
 
 ```shell
-ddev composer config --unset platform.php
-ddev composer require --no-update drupal/core:^12 drupal/core-composer-scaffold:^12 drupal/search:^1
-ddev composer update -W
+ddev composer require drupal/search:^1
 ```
 
 Search left Drupal core in Drupal 12; Webship Portal uses it, so the contrib
