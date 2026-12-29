@@ -395,7 +395,6 @@ composer (Drupal 12):
     # Install the Drupal 11 default first, so the lenient plugin is active when
     # Composer resolves Drupal 12 (the README's upgrade path).
     - composer install --no-interaction
-    - composer config --unset platform.php
     - composer require --no-update "drupal/core:^12" "drupal/core-composer-scaffold:^12" "drupal/search:^1"
     - composer update --no-interaction --with-all-dependencies
     - echo "COMPOSER_BIN_DIR=$CI_PROJECT_DIR/bin" >> build.env

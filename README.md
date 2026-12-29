@@ -42,12 +42,15 @@ ddev composer create-project drupal/webship_project:12.0.x-dev
 
 ## Drupal 12
 
-The template resolves Drupal 12 by default: `config.platform.php` is 8.5, the
-minimum PHP version of Drupal 12 and the PHP version of the template's DDEV
-configuration. To add the contrib Search module that Webship Portal uses:
+The template installs the latest Drupal 11 first: the Drupal Lenient Composer
+plugin, which lets in the contributed modules that don't declare Drupal 12
+support yet, works only once it is installed. Then upgrade to Drupal 12, which
+needs PHP 8.5, the template's `config.platform.php` and the PHP version of its
+DDEV configuration:
 
 ```shell
-ddev composer require drupal/search:^1
+ddev composer require --no-update drupal/core:^12 drupal/core-composer-scaffold:^12 drupal/search:^1
+ddev composer update -W
 ```
 
 Search left Drupal core in Drupal 12; Webship Portal uses it, so the contrib
