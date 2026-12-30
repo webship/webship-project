@@ -344,6 +344,10 @@ phpstan:
     - $CI_PROJECT_DIR/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT user:create "$DRUPAL_EDITOR_USER" --mail="$DRUPAL_EDITOR_MAIL" --password="$DRUPAL_EDITOR_PASS"
     - $CI_PROJECT_DIR/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT user:role:add content_editor "$DRUPAL_EDITOR_USER"
     - $CI_PROJECT_DIR/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT user:create "$DRUPAL_AUTHENTICATED_USER" --mail="$DRUPAL_AUTHENTICATED_MAIL" --password="$DRUPAL_AUTHENTICATED_PASS"
+    # The first page after a login, the Webmaster dashboard, builds its caches on a fresh site
+    # and can outlast the wait of the "Log in" click: warm it up with a one-time login.
+    - curl -sS -o /dev/null -c /tmp/warm.jar -b /tmp/warm.jar -L --max-time 300 "$($CI_PROJECT_DIR/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT user:login --uri=http://localhost --name="$DRUPAL_ADMIN_USER" --no-browser)"
+    - 'curl -sS -o /dev/null -b /tmp/warm.jar -L --max-time 300 -w "Webmaster dashboard HTTP=%{http_code}\n" http://localhost/admin/webdashboard'
     # Node.js 24.
     - curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
     - apt-get install -y nodejs
