@@ -9,7 +9,7 @@
 #     full Drupal build artifact, and
 #   * a `webship-js-test` job that builds the whole distribution via this
 #     template's own composer.json, installs the Webship profile end to end
-#     on a fresh Drupal ~11.4.0 site, and runs the webship-js Playwright +
+#     on a fresh Drupal 11.5 site, and runs the webship-js Playwright +
 #     Cucumber-js suite this template ships (package.json, cucumber.js,
 #     tests/).
 ################################################################################
@@ -36,8 +36,8 @@ stages:
 # No yarn.lock is committed; Yarn 4 defaults to immutable installs and would
 # refuse to create one. Allow lockfile creation in CI for every job.
 variables:
-  # For now, build and test with PHP 8.5.
-  _TARGET_PHP: "8.5"
+  # Build and test with PHP 8.6.
+  _TARGET_PHP: "8.6"
   YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
 
 # The shared drupalci `composer` job (include.drupalci.main.yml) is built for
@@ -222,7 +222,7 @@ phpstan:
 #
 # How it works:
 #   1. The drupalci `composer` job builds a full Drupal site from this
-#      template's own composer.json (Drupal ~11.4.0 + `drupal/webship`, which
+#      template's own composer.json (Drupal 11.5 + `drupal/webship`, which
 #      pulls in every web* component module) and passes its artifact to this
 #      job via `needs: [composer]`.
 #   2. This job runs inside the drupalci PHP-Apache image (inherited from
@@ -381,14 +381,12 @@ webship-js-test:
       junit: tests/reports/junit.xml
   allow_failure: false
 
-# Drupal 12 (beta) on PHP 8.5: proves the template resolves and installs its
-# packages there, with the lenient plugin and the Webship patches. Allowed to
-# fail while Drupal 12 is a beta and contributed modules catch up.
+# Drupal 12 on PHP 8.6: proves the template resolves and installs its
+# packages there, with the lenient plugin and the Webship patches.
 composer (Drupal 12):
   extends: composer
-  allow_failure: true
   variables:
-    PHP_VERSION: "8.5"
+    PHP_VERSION: "8.6"
   script:
     - cd $CI_PROJECT_DIR && pwd
     - composer --version
